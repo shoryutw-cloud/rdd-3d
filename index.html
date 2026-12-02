@@ -19,11 +19,11 @@ canvas{display:block}
 #btnCollapse{position:absolute;right:10px;top:12px;width:28px;height:28px;padding:0;font-size:15px;line-height:1}
 #btnExpand{position:fixed;left:10px;top:10px;z-index:15;height:58px;padding:0 12px;font-size:13px;font-weight:700;display:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;white-space:nowrap}
 #btnExpand span{font-size:16px;margin-right:4px}
-#topbar,#legend{transition:left .25s ease}
+#topbar,#bottomBar{transition:left .25s ease}
 body.lc #left{transform:translateX(-370px);opacity:0;pointer-events:none}
 body.lc #btnExpand{display:flex;align-items:center;justify-content:center;gap:4px}
 body.lc #topbar{left:128px}
-body.lc #legend{left:10px}
+body.lc #bottomBar{left:10px}
 body.lc #pick{margin-left:0}
 #left header{padding:12px 14px 8px;border-bottom:1px solid var(--line)}
 #left h1{font-size:16px;margin:0 0 2px}
@@ -62,7 +62,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;min-width:110px}
 #clockSub{color:var(--mute);font-size:11px}
 .sep{width:1px;height:26px;background:var(--line)}
-#squads{right:10px;top:70px;width:250px;padding:8px 10px;max-height:40vh;overflow:auto}
+#squads{right:66px;top:calc(var(--tb,70px) + 8px);width:250px;max-width:calc(100vw - 90px);padding:8px 10px;max-height:calc(100vh - var(--tb,70px) - var(--bb,140px) - 30px);overflow:auto;transition:none}
 #squads h3,#log h3{margin:2px 0 6px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
 .sq{display:flex;align-items:center;gap:7px;padding:4px 5px;border-radius:6px;cursor:pointer}
 .sq:hover{background:rgba(255,255,255,.05)}
@@ -70,16 +70,18 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .dot{width:12px;height:12px;border-radius:3px;flex:none}
 .sq .nm{font-weight:600;flex:none}
 .sq .ss{color:var(--mute);font-size:11px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#log{right:10px;bottom:10px;width:470px;max-height:32vh;display:flex;flex-direction:column;padding:8px 10px}
+#log{flex:0 1 470px;min-width:0;max-height:32vh;display:flex;flex-direction:column;padding:8px 10px}
 #logBody{overflow:auto;flex:1}
 table{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums}
 th,td{padding:3px 5px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{color:var(--mute);font-weight:500;position:sticky;top:0;background:#151c24}
-#legend{left:362px;bottom:10px;padding:8px 10px;font-size:11.5px;max-width:300px}
+#legend{flex:none;padding:8px 10px;font-size:11.5px;max-width:300px}
+#bottomBar{position:fixed;left:362px;right:10px;bottom:10px;display:flex;gap:10px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap-reverse;pointer-events:none;z-index:5}
+#bottomBar>.panel{position:relative;pointer-events:auto}
 .lg{display:flex;align-items:center;gap:6px;margin:2px 0}
 .sw{width:14px;height:10px;border-radius:2px}
-#events{left:362px;top:82px;width:340px;max-height:40vh;display:flex;flex-direction:column;padding:8px 10px;transition:left .25s ease;z-index:6}
-body.lc #events{left:10px}
+body{--evl:362px}body.lc{--evl:10px}
+#events{left:var(--evl);top:calc(var(--tb,70px) + 8px);width:max(220px,min(340px,calc(100vw - var(--evl) - 290px)));max-height:calc(100vh - var(--tb,70px) - var(--bb,140px) - 30px);display:flex;flex-direction:column;padding:8px 10px;transition:left .25s ease;z-index:6}
 #events h3{margin:2px 0 6px;font-size:13px;display:flex;align-items:center;gap:6px}
 #events h3 .grow{flex:1}
 #evNew{background:var(--hot);color:#fff;border-radius:9px;font-size:10.5px;padding:0 6px;display:none}
@@ -93,7 +95,7 @@ body.lc #events{left:10px}
 @keyframes evf{0%{background:rgba(255,179,0,.28)}100%{background:transparent}}
 .evEmpty{color:var(--mute);font-size:11.5px;padding:6px 2px}
 @keyframes tin{from{opacity:0;transform:translateX(-8px)}to{opacity:1}}
-#compass{position:fixed;right:270px;top:74px;width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center}
+#compass{position:fixed;right:10px;top:calc(var(--tb,70px) + 8px);z-index:6;width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center}
 #compass div{font-weight:700;color:var(--hot);transform-origin:50% 50%}
 .lbl{font-size:11px;padding:1px 6px;border-radius:4px;background:rgba(10,14,18,.78);color:#fff;white-space:nowrap;border:1px solid rgba(255,255,255,.15)}
 .lbl.sqn{font-weight:700}
@@ -106,7 +108,15 @@ body.lc #events{left:10px}
 #collapseLog{font-size:11px}
 @media (max-width:1300px){#navHint{display:none}}
 body.embed #squads{max-height:30vh}
-@media (max-width:900px){body:not(.lc) #events{left:310px}#events{width:260px}#left{width:290px}body:not(.lc) #topbar,body:not(.lc) #legend{left:310px}#log{width:calc(100vw - 320px)}#squads{display:none}#compass{right:14px}}
+@media (max-width:1150px){
+  #topbar{gap:6px;padding:6px 8px}#topbar button{padding:4px 7px;font-size:12px}#topbar select{font-size:12px;padding:3px 4px}
+  #topbar .sep{display:none}#clock{font-size:17px;min-width:82px}#clockSub{font-size:10px}#phaseNow{font-size:12px}
+  #legend{font-size:10.5px;padding:6px 8px}#legend .hint{display:none}.lg{margin:1px 0}.sw{width:12px;height:9px}
+  #log{flex-basis:420px}th,td{padding:2px 4px;font-size:11px}
+  .ev{grid-template-columns:46px 1fr;font-size:11.5px}
+}
+@media (max-width:900px){#left{width:290px}body:not(.lc){--evl:310px}body:not(.lc) #topbar,body:not(.lc) #bottomBar{left:310px}#squads{width:200px}}
+@media (max-width:640px){#events{width:calc(100vw - 20px)}#log{flex-basis:100%}#legend{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -161,18 +171,19 @@ body.embed #squads{max-height:30vh}
 </div>
 <div id="compass" title="北"><div>N▲</div></div>
 
-<div id="squads" class="panel"><h3>小隊狀態 <span class="hint">點選以跟隨</span></h3><div id="squadList"></div></div>
+<div id="squads" class="panel"><h3>小隊狀態 <span class="hint" style="flex:1;margin-left:6px">點選以跟隨</span><button id="collapseSq" class="mini">收合</button></h3><div id="squadList"></div></div>
 
-<div id="log" class="panel"><h3>偵測紀錄（模擬讀值）<button id="collapseLog" class="mini">收合</button></h3>
-  <div id="logBody"><table><thead><tr><th>時間</th><th>小隊</th><th>任務／點位</th><th>劑量率</th><th>判定</th></tr></thead><tbody id="logRows"></tbody></table></div>
-</div>
-
+<div id="bottomBar">
 <div id="legend" class="panel">
   <div class="lg"><span class="sw" style="background:#9c27b0"></span>危險輻射區 ≥ 100 mSv/h</div>
   <div class="lg"><span class="sw" style="background:#e53935"></span>熱區 ≥ 100 μSv/h</div>
   <div class="lg"><span class="sw" style="background:#ffb300"></span>高於背景（> 3 倍背景）</div>
   <div class="lg"><span class="sw" style="background:#43a047"></span>背景值</div>
   <div class="hint" style="margin-top:4px">讀值為教學用模擬數據（單位：Sv/h）。</div>
+</div>
+<div id="log" class="panel"><h3>偵測紀錄（模擬讀值）<button id="collapseLog" class="mini">收合</button></h3>
+  <div id="logBody"><table><thead><tr><th>時間</th><th>小隊</th><th>任務／點位</th><th>劑量率</th><th>判定</th></tr></thead><tbody id="logRows"></tbody></table></div>
+</div>
 </div>
 <div id="events" class="panel"><h3>事件紀錄<span id="evNew"></span><span class="grow"></span><button id="collapseEv" class="mini">收合</button></h3><div id="evBody"><div class="evEmpty">尚無事件。觸發爆炸或派遣任務後，通報、公眾訊息與研判結果會依序記錄在這裡。</div></div></div>
 
@@ -897,6 +908,15 @@ $('btnCollapse').onclick=()=>setLC(true); $('btnExpand').onclick=()=>setLC(false
 // 被其他網頁以 iframe 嵌入時：預設收合左側面板與偵測紀錄，讓地圖有空間
 let embedded=false; try{ embedded = window.self !== window.top; }catch(e){ embedded = true; }
 if (embedded){ document.body.classList.add('lc','embed'); $('logBody').style.display='none'; $('collapseLog').textContent='展開'; }
+const toggleBody=(bodyId,btnId,show)=>{ const b=$(bodyId); const h = show ?? (b.style.display==='none'); b.style.display=h?'':'none'; $(btnId).textContent=h?'收合':'展開'; return h; };
+$('collapseSq').onclick=()=>toggleBody('squadList','collapseSq');
+if (innerWidth < 1000) toggleBody('squadList','collapseSq',false);
+// 依實際面板大小排版：頂部工具列換行或底部面板變高時，其他面板自動讓位
+const root=document.documentElement;
+function relayout(){ const tb=$('topbar').getBoundingClientRect().bottom, bb=innerHeight-$('bottomBar').getBoundingClientRect().top;
+  root.style.setProperty('--tb', Math.round(tb)+'px'); root.style.setProperty('--bb', Math.round(bb)+'px'); }
+try{ const ro=new ResizeObserver(relayout); ro.observe($('topbar')); ro.observe($('bottomBar')); }catch(e){}
+addEventListener('resize', relayout); relayout();
 $('collapseEv').onclick=()=>{ const b=$('evBody'); const h=b.style.display==='none'; b.style.display=h?'':'none'; $('collapseEv').textContent=h?'收合':'展開'; if(h){ evUnread=0; $('evNew').style.display='none'; } };
 $('btnFS').onclick=async()=>{ try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){ toast('無法全螢幕','請在嵌入的 iframe 加上 allowfullscreen 屬性。','hot'); } };
 document.addEventListener('fullscreenchange',()=>{ $('btnFS').textContent = document.fullscreenElement? '⛶ 結束全螢幕' : '⛶ 全螢幕'; });
