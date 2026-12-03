@@ -849,11 +849,13 @@ function renderMissions(){
   document.getElementById('phaseNow').textContent = run.length? '進行中：'+[...new Set(run)].join('、') : '';
 }
 let evUnread=0;
+// 事件紀錄只顯示最新 3 筆的高度，較舊的用捲軸往下看
+function fitEv(){ const box=document.getElementById('evBody'), rows=box.querySelectorAll('.ev'); let h=0; for(let i=0;i<Math.min(3,rows.length);i++) h+=rows[i].offsetHeight; box.style.maxHeight = rows.length>3 ? h+'px' : ''; }
 function toast(title, body, cls=''){
   const box=document.getElementById('evBody'); box.querySelector('.evEmpty')?.remove();
   const r=document.createElement('div'); r.className='ev fresh '+cls;
   r.innerHTML=`<span class="tm">${S.started?clockStr(S.clock):'—'}</span><span class="tt">${title}</span><span class="bd">${body}</span>`;
-  box.prepend(r); box.scrollTop=0;
+  box.prepend(r); fitEv(); box.scrollTop=0;
   if (box.style.display==='none'){ evUnread++; document.getElementById('evNew').textContent=evUnread+' 則新'; document.getElementById('evNew').style.display='inline-block'; }
 }
 
@@ -916,8 +918,8 @@ const root=document.documentElement;
 function relayout(){ const tb=$('topbar').getBoundingClientRect().bottom, bb=innerHeight-$('bottomBar').getBoundingClientRect().top;
   root.style.setProperty('--tb', Math.round(tb)+'px'); root.style.setProperty('--bb', Math.round(bb)+'px'); }
 try{ const ro=new ResizeObserver(relayout); ro.observe($('topbar')); ro.observe($('bottomBar')); }catch(e){}
-addEventListener('resize', relayout); relayout();
-$('collapseEv').onclick=()=>{ const b=$('evBody'); const h=b.style.display==='none'; b.style.display=h?'':'none'; $('collapseEv').textContent=h?'收合':'展開'; if(h){ evUnread=0; $('evNew').style.display='none'; } };
+addEventListener('resize', ()=>{ relayout(); fitEv(); }); relayout();
+$('collapseEv').onclick=()=>{ const b=$('evBody'); const h=b.style.display==='none'; b.style.display=h?'':'none'; $('collapseEv').textContent=h?'收合':'展開'; if(h){ evUnread=0; $('evNew').style.display='none'; fitEv(); } };
 $('btnFS').onclick=async()=>{ try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){ toast('無法全螢幕','請在嵌入的 iframe 加上 allowfullscreen 屬性。','hot'); } };
 document.addEventListener('fullscreenchange',()=>{ $('btnFS').textContent = document.fullscreenElement? '⛶ 結束全螢幕' : '⛶ 全螢幕'; });
 $('btnStop').onclick=()=>{ S.auto=false; };
