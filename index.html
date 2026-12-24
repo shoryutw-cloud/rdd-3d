@@ -3933,7 +3933,22 @@ const fmtSv = d => d>=1e6? num(d/1e6)+' Sv/h' : d>=1000? num(d/1000)+' mSv/h' : 
 
 // ---------- 場景 ----------
 const app = document.getElementById('app');
-const renderer = new THREE.WebGLRenderer({antialias:true});
+// 瀏覽器無法使用 WebGL（例如 Chrome 關閉了硬體加速）時，顯示說明而不是一片空白
+function webglHelp(){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0f1419;color:#e6edf3;font:15px/1.7 "Noto Sans TC",system-ui,sans-serif;padding:20px';
+  d.innerHTML='<div style="max-width:520px;background:#18212b;border:1px solid #2a3542;border-radius:12px;padding:22px 26px">'
+   +'<b style="font-size:18px;color:#ffb300">這個瀏覽器目前無法顯示 3D 地圖</b>'
+   +'<p style="margin:10px 0">3D 地圖需要瀏覽器的 WebGL 功能，現在被關閉或無法使用。請試試：</p>'
+   +'<ol style="margin:0;padding-left:20px"><li>Chrome 設定 → 系統 → 開啟「使用圖形加速功能（Use graphics acceleration when available）」，按「重新啟動」。</li>'
+   +'<li>在網址列輸入 chrome://gpu，查看「WebGL」是否顯示 Hardware accelerated。</li>'
+   +'<li>暫停廣告阻擋或防指紋類擴充功能後重新整理。</li>'
+   +'<li>仍不行的話，改用 Edge 開啟。</li></ol></div>';
+  document.body.appendChild(d);
+}
+let renderer;
+try { renderer = new THREE.WebGLRenderer({antialias:true}); }
+catch(e){ webglHelp(); throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
